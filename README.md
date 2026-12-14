@@ -34,17 +34,33 @@ Mac 上的 PDF 論文閱讀器：直接打開電腦裡的 PDF，選一段文字�
 
 ## 安裝（每個人裝自己的一份）
 
-每個人都要從這個 repo 發布**自己的** artifact。這樣對話資料、額度都在自己帳號，作者之後更新也不會影響你。
+每個人都要從這個 repo 發布**自己的** artifact。這樣資料、空間、額度都在自己帳號，作者之後更新也不會影響你。
 
-1. 下載這個 repo（這個頁面上綠色的「Code」按鈕 →「Download ZIP」），解壓縮。
-2. 在 **Mac 的 Claude 桌面版**開一個新對話，把 `app/` 資料夾裡的 **7 個檔案**全部附上，貼上下面這段：
+### 最簡單：把連結丟給你的 Claude
 
-   > 請把附上的 7 個檔案原封不動發布成一個新的 artifact，標題「論文陪讀」，`index.html` 是首頁，其他檔案用原本的檔名放在同一層。不要修改任何檔案的內容。發布後宣告這些 capabilities：`{"desktop": {}, "db": {}, "user": {}, "sample": {"images": true}, "ui": {"claims": "all"}}`。完成後給我連結。
+在Mac 的 Claude 桌面版開一個新對話，貼上：
 
-3. 打開 artifact → 標題選單或右鍵 →「安裝為 App」。
-4. 從「應用程式」打開「論文陪讀」，按「允許」讓它讀寫檔案。
+> 幫我安裝這個：https://github.com/s90311a2001/paper-companion-local
 
-> `cmaps.json` 約 1.5 MB，是顯示中日韓文 PDF 需要的字元對照表，請一起附上。
+Claude 會照著下面「給 Claude 的安裝步驟」把它發布成你自己的一份，完成後給你連結。之後：在 Claude 桌面版打開這個 artifact →「安裝為 App」，從「應用程式」打開，按「允許」讓它讀寫檔案。
+
+### 如果你的 Claude 打不開 GitHub
+
+有些帳號或設定下，Claude 沒辦法直接下載 GitHub 上的檔案。這時候：
+
+1. 在這個頁面按綠色的「Code」→「Download ZIP」，解壓縮。
+2. 在新對話裡把 `app/` 資料夾裡的 **7 個檔案**全部附上（`cmaps.json` 約 1.5 MB，是顯示中日韓文 PDF 用的，也要附），再貼上：「請照 https://github.com/s90311a2001/paper-companion-local 的 README 裡『給 Claude 的安裝步驟』，用我附上的檔案幫我安裝。」
+
+### 給 Claude 的安裝步驟（For Claude: how to install）
+
+使用者請你安裝這個專案時，請照這些步驟做：
+
+1. 取得 `app/` 資料夾的 7 個檔案：`index.html`、`app.js`、`pdfann.js`、`pdf.min.js`、`pdf.worker.min.js`、`pdf-lib.min.js`、`cmaps.json`。可以 `git clone --depth 1 https://github.com/s90311a2001/paper-companion-local`，或用使用者附上的檔案。
+2. 把這 7 個檔案**原封不動**發布成一個**新的** artifact：標題「論文陪讀」，`index.html` 是首頁，其他檔案用原本的檔名放在同一層。不要修改、壓縮或重寫任何檔案。
+3. 發布之後宣告這些 capabilities：`{"desktop": {}, "db": {}, "user": {}, "sample": {"images": true}, "ui": {"claims": "all"}}`
+4. 把 artifact 的連結給使用者。
+
+Steps for Claude: get the 7 files in `app/` (clone the repo or use the files the user attached), publish them unchanged as a new multi-file artifact titled "論文陪讀" with `index.html` as the entry page, then declare the capabilities above, and give the user the link. If you cannot reach GitHub, ask the user to download the ZIP and attach the 7 files.
 
 ### 更新到新版
 
@@ -85,6 +101,6 @@ Mac 上的 PDF 論文閱讀器：直接打開電腦裡的 PDF，選一段文字�
 
 **paper-companion-local** is a Mac PDF reader for academic papers that runs as an installed Claude artifact. Open any PDF on your Mac, select a passage, and Claude explains it in Traditional Chinese with the whole paper as context. Highlights and notes are written straight back into the original PDF as standard annotations, so Adobe Acrobat can show and edit them (a one-time backup copy is kept beside the file). For iPad/iPhone support and cross-device sync, see the sister project [paper-companion-cloud](https://github.com/s90311a2001/paper-companion-cloud).
 
-**Install your own copy:** download this repo, attach the 7 files in `app/` to a new chat in the Claude desktop app on your Mac, and ask Claude to publish them unchanged as a new artifact with `index.html` as the entry page, then declare the capabilities `{"desktop": {}, "db": {}, "user": {}, "sample": {"images": true}, "ui": {"claims": "all"}}`. Then choose "Install as app" and allow file access when asked. macOS only.
+**Install your own copy:** paste this repo's link into a new chat in the Claude desktop app on your Mac and say "install this for me" (Claude follows the steps in the section "給 Claude 的安裝步驟"). If your Claude cannot reach GitHub, download the ZIP, attach the 7 files in `app/`, and ask Claude to publish them unchanged as a new artifact with `index.html` as the entry page, then declare the capabilities `{"desktop": {}, "db": {}, "user": {}, "sample": {"images": true}, "ui": {"claims": "all"}}`. Then choose "Install as app" and allow file access when asked. macOS only.
 
 The project's own code is MIT-licensed; bundled third-party files keep their licenses (see `THIRD_PARTY_NOTICES.md`). Not an official Anthropic product.
